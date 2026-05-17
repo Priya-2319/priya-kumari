@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Priya Kumari | Modern Portfolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Scroll Animation CDN -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Glassmorphism / modern card style */
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 40px -18px rgba(0,0,0,0.15);
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.2);
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #f0f9ff, #bae6fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0.75rem 0 1.25rem;
+        }
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .contact-links a, .contact-info span {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+            background: rgba(255,255,255,0.1);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .contact-links a:hover {
+            color: #38bdf8;
+            background: rgba(56,189,248,0.15);
+        }
+        .hero-badge {
+            background: rgba(59,130,246,0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(59,130,246,0.4);
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: linear-gradient(120deg, #1e293b, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .title-underline {
+            height: 4px;
+            width: 60px;
+            background: #3b82f6;
+            border-radius: 4px;
+            margin-top: 0.25rem;
+        }
+
+        /* grid layouts */
+        .skills-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .skill-card, .project-card, .edu-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid #eef2ff;
+        }
+        .skill-card i {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 0.8rem;
+        }
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 0.8rem;
+        }
+        .skill-tags span {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1e40af;
+        }
+        .project-card a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0.5rem 0 0.8rem;
+        }
+        .project-card p {
+            color: #334155;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+        .edu-detail {
+            margin-bottom: 0.8rem;
+            border-left: 3px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        .btn-outline-light {
+            border: 1px solid #94a3b8;
+            background: transparent;
+        }
+        .summary-text {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #3b82f6;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero" data-aos="fade-up">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Priya Kumari</h1>
+                    <div class="hero-tagline">✨ IT Undergrad | Full-Stack Enthusiast | Problem Solver</div>
+                    <div class="contact-links">
+                        <a href="https://github.com/Priya-2319" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/priya-jha-50b0ba322/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        
+                        <a href="mailto:jhapriyamdb@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                    </div>
+                </div>
+                <div class="hero-badge">
+                    <i class="fas fa-code"></i> B.Tech IT · CGPA 8.47
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div data-aos="fade-up" data-aos-delay="100">
+            <div class="summary-text">
+                <i class="fas fa-quote-left" style="color: #3b82f6; margin-right: 8px;"></i> 
+                Dedicated and enthusiastic Information Technology student with a strong passion for software development and problem-solving. Quick to learn new technologies and adaptable to dynamic environments, with a focus on building efficient and user-friendly solutions. Collaborative mindset, strong analytical thinking, and a commitment to innovation.
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div data-aos="fade-up" data-aos-delay="150">
+            <div class="section-title">🎓 Education</div>
+            <div class="title-underline"></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div class="edu-card card">
+                    <i class="fas fa-university" style="font-size: 1.8rem; color:#2563eb;"></i>
+                    <h3 style="margin: 10px 0 4px;">Narula Institute Of Technology</h3>
+                    <p style="font-weight:500;">B.Tech in Information Technology <span style="float:right;">2023 – 2027</span></p>
+                    <p>CGPA: 8.47 | Kolkata, West Bengal</p>
+                </div>
+                <div class="edu-card card">
+                    <i class="fas fa-school" style="font-size: 1.8rem; color:#2563eb;"></i>
+                    <h3 style="margin: 10px 0 4px;">J.M.D.P.L. Mahila College</h3>
+                    <p>Intermediate (Class 12) · 77.4% <span style="float:right;">2020 – 2022</span></p>
+                    <p>Madhubani, Bihar</p>
+                </div>
+                <div class="edu-card card">
+                    <i class="fas fa-graduation-cap" style="font-size: 1.8rem; color:#2563eb;"></i>
+                    <h3 style="margin: 10px 0 4px;">V.S.B. High School</h3>
+                    <p>Matriculation (Class 10) · 79.4% <span style="float:right;">2019 – 2020</span></p>
+                    <p>Belahi, Madhubani, Bihar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section with categories -->
+        <div data-aos="fade-up" data-aos-delay="200" style="margin-top: 2.8rem;">
+            <div class="section-title">⚡ Technical Arsenal</div>
+            <div class="title-underline"></div>
+            <div class="skills-grid" style="margin-top: 1.8rem;">
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span>Python (Primary)</span><span>Java</span><span>C</span><span>SQL</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Frameworks & Libs</h3>
+                    <div class="skill-tags">
+                        <span>Flask</span><span>Bootstrap</span><span>Vue.js</span><span>Streamlit</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Databases & ORM</h3>
+                    <div class="skill-tags">
+                        <span>PostgreSQL</span><span>SQLite</span><span>SQLAlchemy</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-tags">
+                        <span>Git/GitHub</span><span>VS Code</span><span>Google Colab</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Core Concepts</h3>
+                    <div class="skill-tags">
+                        <span>DSA</span><span>OOP</span><span>REST APIs</span><span>AI Integration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div data-aos="fade-up" data-aos-delay="250" style="margin-top: 2.8rem;">
+            <div class="section-title">🚀 Featured Projects</div>
+            <div class="title-underline"></div>
+            <div class="projects-grid" style="margin-top: 1.8rem;">
+                <!-- Vehicle Parking -->
+                <div class="project-card card">
+                    <i class="fas fa-parking" style="font-size: 1.8rem; color:#1e40af;"></i>
+                    <h3>Vehicle Parking Management System</h3>
+                    <p><i class="fab fa-github"></i> <a href="https://github.com/Priya-2319/vehicle-parking-system-mad-2" target="_blank">GitHub Repo</a></p>
+                    <p>Full-stack platform with Flask, Vue.js, SQLAlchemy · PostgreSQL models for reservations & payments · RazorPay integration + real-time spot booking.</p>
+                    <div class="skill-tags"><span>Flask</span><span>Vue.js</span><span>RazorPay</span><span>PostgreSQL</span></div>
+                </div>
+                <!-- Science Coaching -->
+                <div class="project-card card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Science Coaching Center Website</h3>
+                    <p><i class="fab fa-github"></i> <a href="https://github.com/Priya-2319/scc-site" target="_blank">GitHub Repo</a></p>
+                    <p>Coaching portal using Flask, PostgreSQL, Bootstrap · Integrated RazorPay & QR verification · Multi-role DB schema (user, teacher, manager).</p>
+                    <div class="skill-tags"><span>Flask</span><span>Bootstrap</span><span>RazorPay</span><span>QR</span></div>
+                </div>
+                <!-- Scientific Calculator -->
+                <div class="project-card card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Scientific Calculator (Python)</h3>
+                    <p><i class="fas fa-chalkboard"></i> Ardent Computech Training</p>
+                    <p>GUI calculator using Python Tkinter with trigonometric functions, logarithms, square roots, exponents, and matrix operations. Intuitive UI.</p>
+                    <div class="skill-tags"><span>Python</span><span>Tkinter</span><span>Math</span></div>
+                </div>
+                <!-- Mistral OCR App -->
+                <div class="project-card card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Mistral OCR · AI Document Analysis</h3>
+                    <p><i class="fab fa-github"></i> <a href="https://github.com/Priya-2319/mistral-ocr-app" target="_blank">GitHub Repo</a></p>
+                    <p>AI-powered OCR with Streamlit & Mistral models · Text extraction, language understanding, doc generation · Responsive frontend interface.</p>
+                    <div class="skill-tags"><span>Streamlit</span><span>MistralAI</span><span>Python-docx</span><span>LLM</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Experience / Training Highlight -->
+        <div data-aos="fade-up" data-aos-delay="300" style="margin-top: 2.5rem;">
+            <div class="section-title">📌 Certifications & Training</div>
+            <div class="title-underline"></div>
+            <div class="card" style="padding: 1.5rem; margin-top: 1rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between;">
+                    <div><i class="fas fa-certificate text-blue-600"></i> <strong>Python Training</strong> – Ardent Computech (30h hands-on)</div>
+                    <div><i class="fas fa-microchip"></i> <strong>Scientific Calculator</strong> – GUI Dev with Tkinter</div>
+                    <div><i class="fas fa-cloud-upload-alt"></i> <strong>Version Control</strong> – Git & GitHub workflow</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Let's Connect / Fun fact interactive minimal JS -->
+        <div data-aos="fade-up" data-aos-delay="350" style="margin-top: 2rem; text-align: center;">
+            <div class="card" style="padding: 1.5rem; background: linear-gradient(115deg, #eff6ff, #ffffff);">
+                <i class="fas fa-hand-peace" style="font-size: 2rem; color:#2563eb;"></i>
+                <h3 style="margin: 0.5rem 0;">Open for collaboration & opportunities</h3>
+                <p style="margin-bottom: 1rem;">Let's build something impactful together.</p>
+                <button id="greetingBtn" style="background: #1e293b; border: none; color: white; padding: 0.7rem 1.8rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: 0.2s;"><i class="fas fa-smile-wink"></i> Say Hello 👋</button>
+                <p id="greetingMessage" style="margin-top: 1rem; font-size: 0.9rem; color: #0f3b5c;"></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Priya Kumari — Built with <i class="fas fa-heart" style="color:#ef4444;"></i> using HTML/CSS/JS | Modern responsive portfolio</p>
+        </footer>
+    </div>
+
+    <!-- AOS and interaction -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+
+        // Interactive button: show dynamic greeting
+        const btn = document.getElementById('greetingBtn');
+        const msgDiv = document.getElementById('greetingMessage');
+
+        btn.addEventListener('click', () => {
+            const hour = new Date().getHours();
+            let greeting = '';
+            if (hour < 12) greeting = 'Good morning ☀️';
+            else if (hour < 18) greeting = 'Good afternoon 🌤️';
+            else greeting = 'Good evening 🌙';
+            msgDiv.innerHTML = `${greeting}, Priya here! Thanks for visiting my portfolio. Let's connect and create amazing tech solutions.`;
+            msgDiv.style.opacity = '0';
+            msgDiv.style.transition = 'opacity 0.3s';
+            setTimeout(() => { msgDiv.style.opacity = '1'; }, 20);
+            
+            // subtle pulse effect
+            btn.style.transform = 'scale(0.98)';
+            setTimeout(() => { btn.style.transform = 'scale(1)'; }, 150);
+        });
+
+        // Optional hover effects on project links
+        const projectLinks = document.querySelectorAll('.project-card a');
+        projectLinks.forEach(link => {
+            link.addEventListener('mouseenter', (e) => {
+                e.target.style.opacity = '0.8';
+            });
+            link.addEventListener('mouseleave', (e) => {
+                e.target.style.opacity = '1';
+            });
+        });
+
+        // dynamic skill cards tiny console greeting
+        console.log("🚀 Modern Portfolio Loaded — Priya Kumari | IT Student | Full-Stack Dev");
+    </script>
+</body>
+</html>
